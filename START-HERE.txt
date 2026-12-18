@@ -1,0 +1,29 @@
+BAD DOCTOR
+3–6 doctors, plus spectators
+
+Windows quick start
+
+1. Install Node.js 22 or 24 if needed. Get it at https://nodejs.org/
+2. Extract this entire ZIP. Double-click Start-Bad-Doctor.cmd.
+3. Open http://localhost:3000 on the computer hosting the game.
+4. Keep the terminal window open. Other players on the same Wi-Fi open the
+   “Same Wi-Fi” address printed there. Use the four-letter room code to join.
+
+Pick one of 11 doctors or open View in 3D to rotate a model and choose it.
+To see all five new doctors together, open Test lab and select Simulate 6 players.
+To play your own game, choose Host, enter your name and choose your avatar
+and deck. Click Create room, invite players or add bots and choose Start game.
+
+Click Family or Unhinged to pick packs before creating a room. Uncheck
+Default to play Christmas on its own. If nothing is checked, the game
+loads that mode's default. Menu saves pack and sound preferences in this
+browser. The speaker button mutes everything without changing them.
+
+macOS or Linux
+
+In a terminal, change into the extracted Bad-Doctor directory and run
+node play.mjs
+
+No dependency install or internet access is required to play after Node.js
+is installed. Keep the host awake. Press Ctrl+C in the terminal to stop.
+See README.md for the rules, troubleshooting and card editing.
