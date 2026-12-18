@@ -4,6 +4,7 @@
   "installCommand": "npm ci && npm install --no-save @neondatabase/serverless@1.0.2",
   "buildCommand": "node build-site.mjs",
   "outputDirectory": "public",
+  "functions": { "api/room.js": { "includeFiles": "room-engine.mjs" } },
   "regions": ["iad1"],
   "rewrites": [
     { "source": "/bad-doctor", "destination": "/doctor.html" },
