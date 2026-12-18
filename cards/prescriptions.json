@@ -1,0 +1,10 @@
+{
+  "swapMatchPercent": 20,
+  "writeInPercent": 5,
+  "cooldownRounds": 3,
+  "maxCharacters": 90,
+  "templates": [
+    { "kind": "writeIn", "rating": "10+", "text": "Write your own prescription" },
+    { "kind": "writeIn", "rating": "18+", "text": "Write your own prescription" }
+  ]
+}
