@@ -1,5 +1,4 @@
-import { neon } from '@neondatabase/serverless'
-import { handle } from '../room-engine.mjs'
+import { handle, neon } from '../room-engine.mjs'
 
 let ready
 function database() {
