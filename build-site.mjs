@@ -25,6 +25,15 @@ for (const genre of ['songs','announcements']) {
 await writeFile('public/playlist.json', JSON.stringify(playlist))
 await build({entryPoints:['client/game.ts'],outfile:'public/game.js',bundle:true,format:'esm',
   external:['./ward.js'],target:'es2022',minify:true})
-await build({entryPoints:['server/api.ts'],outfile:'room-engine.mjs',bundle:true,
+// Ship the driver with the engine so the function has no runtime npm imports.
+await build({
+  stdin: {
+    contents: "export { handle } from './server/api.ts'; export { neon } from '@neondatabase/serverless'",
+    resolveDir: process.cwd()
+  },
+  outfile:'room-engine.mjs',bundle:true,
   format:'esm',platform:'node',target:'node22'})
+const { handle, neon } = await import('./room-engine.mjs')
+if (typeof handle !== 'function' || typeof neon !== 'function') throw Error('Missing room dependencies')
+await import('./api/room.js')
 console.log('Bad Lobby ready:',playlist.songs.length,'songs,',playlist.announcements.length,'announcements')
