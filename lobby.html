@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bad Lobby | Party Games</title><meta name="theme-color" content="#102523">
+<meta name="description" content="Host Bad Doctor or enter a four-letter room code to play with friends. Guests play free.">
+<link rel="preload" as="image" href="/lobby.webp"><link rel="stylesheet" href="/lobby.css">
+<script src="/lobby.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<h1>Bad <em>Lobby</em></h1>
+<nav aria-label="Lobby">
+<button data-open="help"><i>?</i> How to play</button>
+<button data-open="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16l1 13H3L4 8zm4 1V6a4 4 0 0 1 8 0v3"/></svg>Store</button>
+</nav>
+</header>
+<div class="scene">
+<a class="frame" href="/bad-doctor" aria-label="Host Bad Doctor">
+<img src="/ward.png" alt="Bad Doctor" fetchpriority="high">
+<span><b>▶</b> Host game</span>
+</a>
+</div>
+<section class="ticket">
+<form action="/bad-doctor" method="get">
+<label for="code">Join a game<small>No account needed</small></label>
+<input id="code" name="room" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="4" placeholder="CODE" aria-label="Four-letter room code" pattern="[A-Za-z]{4}" title="Enter the four letters on the host's screen">
+<button type="submit">Join <span aria-hidden="true">➜</span></button>
+</form>
+</section>
+</main>
+<dialog id="help"><button class="close" aria-label="Close">×</button>
+<h2>How to play</h2>
+<p><strong>Hosting?</strong> Pick the framed game. Choose a doctor, enter your name and create a room. Share the four letters on your screen.</p>
+<p><strong>Joining?</strong> Open badlobby.com on your phone. Enter the code, choose a name and doctor, then tap Join room.</p>
+<p>Start with 3 to 6 players. Short a doctor? The host can add bots.</p>
+<a class="cta" href="/bad-doctor">Host Bad Doctor</a></dialog>
+<dialog id="store"><button class="close" aria-label="Close">×</button>
+<h2>Game store</h2>
+<img src="/ward.png" alt="Bad Doctor">
+<p><strong>Bad Doctor</strong> · 3 to 6 players</p>
+<p>Host free during the prototype. When the store opens, only the host will need to own the game. Guests join with a code.</p>
+<a class="cta" href="/bad-doctor">Play free</a></dialog>
+</body></html>
