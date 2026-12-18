@@ -24,6 +24,10 @@ let name = localStorage.getItem('bd-name') || '',
 let room: Snapshot | undefined,
   token = sessionStorage.getItem('bd-auth') || '',
   liveCode = sessionStorage.getItem('bd-room') || ''
+if (urlCode && liveCode !== urlCode) {
+  token = ''
+  liveCode = ''
+}
 let locked = false,
   simOpen = false,
   selected = '',
@@ -232,6 +236,7 @@ function top() {
  <span class="rating">${r.mode}</span><span class="status" title="Watching">${I('watch')}${r.watchers}</span></div>`
       : '') +
     '<div class="tools">' +
+    (!local && !r ? button('home', '← Bad Lobby', 'tool', 'aria-label="Back to Bad Lobby"') : '') +
     (r ? button('history', I('file') + '<span>Case files</span>', 'tool', 'aria-label="Case files"') : '') +
     button('menu', I('menu') + '<span>Menu</span>', 'tool', 'aria-label="Menu" aria-haspopup="dialog" title="Menu"') +
     button('help', I('help') + '<span>How to play</span>', 'tool', 'aria-label="How to play"') +
@@ -413,7 +418,7 @@ function cards(cs: Card[], type: string, active: boolean) {
 }
 function lobby(r: Snapshot) {
   const host = r.me === r.host
-  return `<div class="lobby"><div class="kicker">Room code</div>${button('copy', r.code + I('copy'), 'big-code')}<div class="count">${r.players.length} / 6 doctors · ${r.mode === '10+' ? 'Family' : 'Unhinged'} ${r.mode}</div>
+  return `<div class="lobby"><div class="kicker">${local ? 'Room code' : 'Join at badlobby.com'}</div>${button('copy', r.code + I('copy'), 'big-code')}<div class="count">${r.players.length} / 6 doctors · ${r.mode === '10+' ? 'Family' : 'Unhinged'} ${r.mode}</div>
  ${
    host
      ? `<div class="targets">First to ${[3, 5, 7].map((n) => button('target:' + n, '' + n, n === r.target ? 'on' : '')).join('')}</div>
@@ -626,6 +631,8 @@ function logout() {
   sessionStorage.removeItem('bd-room')
   room = undefined
   feed?.close()
+  feed = undefined
+  if (!local) window.history.replaceState({}, '', '/bad-doctor')
   ward?.dispose()
   ward = undefined
   selected = ''
@@ -773,6 +780,7 @@ async function send(cmd: Command) {
       el('ward').classList.remove('flat')
       sessionStorage.setItem('bd-auth', token)
       sessionStorage.setItem('bd-room', r.code)
+      if (!local) window.history.replaceState({}, '', '/bad-doctor?room=' + r.code)
       if (name.trim()) localStorage.setItem('bd-name', name.trim())
       localStorage.setItem('bd-avatar', String(avatar))
       simOpen = !!r.sim
@@ -809,6 +817,9 @@ root.addEventListener('click', async (e) => {
   const [op, arg, value] = b.dataset.do!.split(':')
   if (op !== 'sound' && op !== 'audio') beep(420, 0.05)
   switch (op) {
+    case 'home':
+      location.assign('/')
+      break
     case 'tab':
       tab = arg
       entry()
@@ -997,7 +1008,7 @@ entry()
 if (token) send({ op: 'poll' })
 setInterval(() => {
   if (token && !document.hidden) send({ op: 'poll' })
-}, 850)
+}, local ? 850 : 1600)
 document.addEventListener('visibilitychange', () => {
   updateAudio()
   if (!document.hidden && token) send({ op: 'poll' })

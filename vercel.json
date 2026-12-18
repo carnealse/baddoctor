@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm ci && npm install --no-save @neondatabase/serverless@1.0.2",
+  "buildCommand": "node build-site.mjs",
+  "outputDirectory": "public",
+  "regions": ["iad1"],
+  "rewrites": [
+    { "source": "/bad-doctor", "destination": "/doctor.html" },
+    { "source": "/api/menu-audio", "destination": "/playlist.json" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "Referrer-Policy", "value": "same-origin" }
+    ]}
+  ]
+}
